@@ -54,11 +54,10 @@ class MainActivity : AppCompatActivity() {
         button.text = if (armed) "Disarm (biometric)" else "Arm"
     }
 
-    private fun isCharging(): Boolean {
-        val bm = getSystemService(BatteryManager::class.java)
-        return bm.isCharging
+        private fun isCharging(): Boolean {
+        val i = registerReceiver(null, android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+        return (i?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
     }
-
     private fun toggle() {
         if (Prefs.isArmed(this)) {
             Biometric.prompt(this, "Disarm ChargeGuard", onSuccess = {
